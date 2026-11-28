@@ -128,6 +128,7 @@ async function runFormMode(rl) {
   const htmlFile = path.join(DIR, `${batch}.html`);
   fs.writeFileSync(jsonFile, JSON.stringify({ syntheticTestData: true, form: FORM, responses: rows }, null, 2));
   preview(rows, htmlFile);
+  try { require('./build-seeded-users-html').buildSeededUsersHtml(); } catch {}
   rows.forEach((r, i) => console.log(`\n[${i + 1}] ` + FIELDS.map(([k,,q]) => `${q}: ${Array.isArray(r[k]) ? r[k].join('; ') : r[k] || '(bỏ trống)'}`).join('\n')));
   console.log(`\nXem trước: ${htmlFile}\nCó thể sửa câu trả lời trong: ${jsonFile}\nKhông chứa mật khẩu. Chưa gửi phản hồi nào.`);
   const answer = (await rl.question('Sau khi duyệt, gõ GUI TEST để gửi cả lô; Enter = chỉ lưu: ')).trim();
@@ -154,6 +155,10 @@ async function runFormMode(rl) {
     } finally { fs.writeFileSync(journalFile, JSON.stringify(history, null, 2)); }
     await new Promise(resolve => setTimeout(resolve, 1000));
   }
+  try {
+    const info = require('./build-seeded-users-html').buildSeededUsersHtml();
+    console.log(`Đã cập nhật trang HTML lịch sử: ${info.outputPath}`);
+  } catch {}
   console.log(`Lịch sử: ${journalFile}`);
 }
-module.exports = { generate, params, validate, preview, runFormMode, FIELDS, ACTIONS };
+module.exports = { FORM, DIR, generate, params, schema, savedTexts, validate, preview, runFormMode, FIELDS, ACTIONS };

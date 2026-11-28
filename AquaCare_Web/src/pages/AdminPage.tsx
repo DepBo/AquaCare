@@ -10,6 +10,7 @@ import { createClient } from '@supabase/supabase-js'
 import { InnerMoonToggle } from '../components/InnerMoonToggle'
 import { clearLocalAuthSession } from '../authRoleCache'
 import AdminDashboardPreview from './AdminDashboardPreview'
+import CustomerDirectoryPanel from '../components/CustomerDirectoryPanel'
 import './AdminHeader.css'
 import './AdminPage.css'
 
@@ -37,51 +38,51 @@ const ThemeStyles = ({ theme }: { theme: 'dark' | 'light' }) => {
     <style dangerouslySetInnerHTML={{
       __html: `
       :root[data-theme="${theme}"] {
-        --ap-bg-main: ${isDark ? '#101b20' : '#f2f7f7'};
-        --ap-bg-topbar: ${isDark ? '#17252b' : '#ffffff'};
-        --ap-bg-card: ${isDark ? '#17252b' : '#ffffff'};
-        --ap-bg-modal: ${isDark ? '#1b2b31' : '#ffffff'};
-        --ap-bg-subtle: ${isDark ? '#203238' : '#f3f8f8'};
+        --ap-bg-main: ${isDark ? '#0d1418' : '#f3f7f6'};
+        --ap-bg-topbar: ${isDark ? '#141f24' : '#ffffff'};
+        --ap-bg-card: ${isDark ? '#141f24' : '#ffffff'};
+        --ap-bg-modal: ${isDark ? '#141f24' : '#ffffff'};
+        --ap-bg-subtle: ${isDark ? '#1a282e' : '#f5f9f8'};
         
-        --ap-text-primary: ${isDark ? '#edf7f6' : '#18343b'};
-        --ap-text-secondary: ${isDark ? '#b4c9ca' : '#526b70'};
-        --ap-text-muted: ${isDark ? '#91a8aa' : '#71878b'};
+        --ap-text-primary: ${isDark ? '#ebf3f5' : '#0b2228'};
+        --ap-text-secondary: ${isDark ? '#b7cbd0' : '#355057'};
+        --ap-text-muted: ${isDark ? '#829ba1' : '#60787e'};
         
-        --ap-border: ${isDark ? '#30464b' : '#dce8e8'};
-        --ap-border-hover: ${isDark ? '#456167' : '#b8cece'};
+        --ap-border: ${isDark ? '#23353d' : '#dce7e6'};
+        --ap-border-hover: ${isDark ? '#324a54' : '#c2d4d2'};
         
-        --ap-hover-bg: ${isDark ? 'rgba(255,255,255,0.06)' : '#f1f8f7'};
-        --ap-hover-danger: ${isDark ? 'rgba(239,68,68,0.15)' : '#fef2f2'};
+        --ap-hover-bg: ${isDark ? '#1c2b32' : '#edf5f4'};
+        --ap-hover-danger: ${isDark ? 'rgba(248,113,113,0.14)' : '#fef2f2'};
         
-        --ap-input-bg: ${isDark ? '#122126' : '#ffffff'};
-        --ap-input-border: ${isDark ? '#3a555b' : '#cbdcdd'};
+        --ap-input-bg: ${isDark ? '#101a1e' : '#ffffff'};
+        --ap-input-border: ${isDark ? '#2d434d' : '#c2d4d2'};
         
-        --ap-shadow: ${isDark ? '0 14px 36px rgba(0,0,0,0.25)' : '0 12px 30px rgba(27,79,85,0.07)'};
-        --ap-shadow-sm: ${isDark ? '0 3px 12px rgba(0,0,0,0.2)' : '0 3px 12px rgba(27,79,85,0.045)'};
+        --ap-shadow: ${isDark ? '0 16px 40px rgba(0,0,0,0.42)' : '0 12px 32px rgba(11,34,40,0.08)'};
+        --ap-shadow-sm: none;
         
-        --ap-table-header: ${isDark ? '#203238' : '#f4f8f8'};
+        --ap-table-header: ${isDark ? '#1a282e' : '#f5f9f8'};
         
-        --ap-primary: #078f8b;
-        --ap-primary-hover: #067570;
-        --ap-primary-bg: ${isDark ? 'rgba(7,143,139,0.2)' : '#e1f5f2'};
+        --ap-primary: ${isDark ? '#2cc5b8' : '#0b6e69'};
+        --ap-primary-hover: ${isDark ? '#22b1a5' : '#095a56'};
+        --ap-primary-bg: ${isDark ? 'rgba(44,197,184,0.14)' : '#e5f3f2'};
         
-        --ap-modal-overlay: ${isDark ? 'rgba(0,0,0,0.75)' : 'rgba(15,23,42,0.4)'};
-        --ap-btn-cancel: ${isDark ? '#26383e' : '#eef4f4'};
-        --ap-status-warning: ${isDark ? '#f2bf65' : '#a66308'};
-        --ap-status-warning-bg: ${isDark ? 'rgba(228,164,54,0.15)' : '#fff5df'};
-        --ap-status-warning-border: ${isDark ? 'rgba(228,164,54,0.3)' : '#f4dfb3'};
-        --ap-status-info: ${isDark ? '#65cad3' : '#087c8e'};
-        --ap-status-info-bg: ${isDark ? 'rgba(39,165,180,0.15)' : '#e6f7f8'};
-        --ap-status-info-border: ${isDark ? 'rgba(39,165,180,0.3)' : '#c4e9e9'};
-        --ap-status-success: ${isDark ? '#73d9a8' : '#16805e'};
-        --ap-status-success-bg: ${isDark ? 'rgba(44,168,112,0.15)' : '#e8f7ef'};
-        --ap-status-success-border: ${isDark ? 'rgba(44,168,112,0.3)' : '#ccebd9'};
-        --ap-status-danger: ${isDark ? '#ff9383' : '#bd3f3f'};
-        --ap-status-danger-bg: ${isDark ? 'rgba(220,88,70,0.15)' : '#fff0ed'};
-        --ap-status-danger-border: ${isDark ? 'rgba(220,88,70,0.3)' : '#f4d3cd'};
-        --ap-plan-enterprise: ${isDark ? '#c0a4f5' : '#7653b6'};
-        --ap-plan-enterprise-bg: ${isDark ? 'rgba(129,92,185,0.18)' : '#f1ebfb'};
-        --ap-plan-enterprise-border: ${isDark ? 'rgba(153,119,204,0.32)' : '#e1d5f4'};
+        --ap-modal-overlay: ${isDark ? 'rgba(6,12,16,0.78)' : 'rgba(11,34,40,0.42)'};
+        --ap-btn-cancel: ${isDark ? '#1d2d34' : '#eef4f3'};
+        --ap-status-warning: ${isDark ? '#f59e0b' : '#b45309'};
+        --ap-status-warning-bg: ${isDark ? 'rgba(245,158,11,0.15)' : '#fef3c7'};
+        --ap-status-warning-border: ${isDark ? 'rgba(245,158,11,0.28)' : '#fde68a'};
+        --ap-status-info: ${isDark ? '#60a5fa' : '#1d4ed8'};
+        --ap-status-info-bg: ${isDark ? 'rgba(96,165,250,0.15)' : '#eff6ff'};
+        --ap-status-info-border: ${isDark ? 'rgba(96,165,250,0.28)' : '#bfdbfe'};
+        --ap-status-success: ${isDark ? '#2cc5b8' : '#0b6e69'};
+        --ap-status-success-bg: ${isDark ? 'rgba(44,197,184,0.14)' : '#e5f3f2'};
+        --ap-status-success-border: ${isDark ? 'rgba(44,197,184,0.28)' : '#bde0dd'};
+        --ap-status-danger: ${isDark ? '#f87171' : '#be3d33'};
+        --ap-status-danger-bg: ${isDark ? 'rgba(248,113,113,0.15)' : '#fee2e2'};
+        --ap-status-danger-border: ${isDark ? 'rgba(248,113,113,0.28)' : '#fecaca'};
+        --ap-plan-enterprise: ${isDark ? '#c4b5fd' : '#5b21b6'};
+        --ap-plan-enterprise-bg: ${isDark ? 'rgba(139,92,246,0.16)' : '#f5f3ff'};
+        --ap-plan-enterprise-border: ${isDark ? 'rgba(139,92,246,0.3)' : '#ddd6fe'};
       }
       select option {
         background: var(--ap-bg-card);
@@ -299,7 +300,7 @@ export default function AdminPage() {
   const navigate = useNavigate()
   const userInfoStr = localStorage.getItem('user_info')
   const userInfo = userInfoStr ? JSON.parse(userInfoStr) : {}
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'species' | 'devices' | 'staff' | 'orders' | 'subscriptions'>(ADMIN_DASHBOARD_ENABLED ? 'dashboard' : 'species')
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'customers' | 'species' | 'devices' | 'staff' | 'orders' | 'subscriptions'>(ADMIN_DASHBOARD_ENABLED ? 'dashboard' : 'species')
 
   // Orders state
   const [orders, setOrders] = useState<Order[]>([])
@@ -709,6 +710,7 @@ export default function AdminPage() {
 
   const NAV_ITEMS = [
     ...(ADMIN_DASHBOARD_ENABLED ? [{ id: 'dashboard', label: 'Tổng quan', title: 'Tổng quan quản trị', icon: LayoutDashboard }] : []),
+    { id: 'customers', label: 'Người dùng', title: 'Người dùng & Bể cá', icon: User },
     { id: 'species', label: 'Loài cá', title: 'Quản lý loài cá', icon: Fish },
     { id: 'devices', label: 'Thiết bị', title: 'Thiết bị & Kho', icon: Box },
     { id: 'staff', label: 'Nhân viên', title: 'Quản lý nhân viên', icon: Users },
@@ -844,6 +846,7 @@ export default function AdminPage() {
           <div>
             <h1 style={{ fontSize: 20, fontWeight: 700, margin: 0, color: 'var(--ap-text-primary)' }}>
               {activeTab === 'dashboard' && 'Tổng quan quản trị'}
+              {activeTab === 'customers' && 'Người dùng & Bể cá'}
               {activeTab === 'species' && 'Quản lý loài cá'}
               {activeTab === 'devices' && 'Thiết bị & Kho'}
               {activeTab === 'staff' && 'Quản lý nhân viên'}
@@ -918,6 +921,9 @@ export default function AdminPage() {
         </div>
 
         {ADMIN_DASHBOARD_ENABLED && activeTab === 'dashboard' && <AdminDashboardPreview onNavigate={setActiveTab} supabase={supabase} />}
+
+        {/* TAB CUSTOMERS */}
+        {activeTab === 'customers' && <CustomerDirectoryPanel supabase={supabase} />}
 
         {/* TAB SPECIES */}
         {activeTab === 'species' && (() => {

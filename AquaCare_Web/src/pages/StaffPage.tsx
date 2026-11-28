@@ -10,6 +10,7 @@ import { createClient } from '@supabase/supabase-js'
 import { API_URL } from '../config/api'
 import { InnerMoonToggle } from '../components/InnerMoonToggle'
 import { clearLocalAuthSession } from '../authRoleCache'
+import CustomerDirectoryPanel from '../components/CustomerDirectoryPanel'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://aquacare-p78r.onrender.com'
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'placeholder'
@@ -1318,7 +1319,7 @@ export default function StaffPage() {
   const [tasks, setTasks] = useState<Task[]>([])
   const [selectedDetailTask, setSelectedDetailTask] = useState<Task | null>(null)
   const [supportRequests, setSupportRequests] = useState<SupportRequest[]>(INITIAL_SUPPORT_REQUESTS)
-  const [activeTab, setActiveTab] = useState<'board' | 'packing' | 'history' | 'support'>('board')
+  const [activeTab, setActiveTab] = useState<'board' | 'packing' | 'history' | 'support' | 'customers'>('board')
   const [theme, setTheme] = useState<'dark' | 'light'>(
     () => (localStorage.getItem('dashboard_theme') as 'dark' | 'light') || 'light'
   )
@@ -1590,14 +1591,14 @@ export default function StaffPage() {
     }
   }
 
-  type TabId = 'board' | 'packing' | 'history' | 'support'
+  type TabId = 'board' | 'packing' | 'history' | 'support' | 'customers'
 
   const ROLE_TAB_MAP: Record<string, TabId[]> = {
     'staff_warehouse': ['packing', 'history'],
     'staff_shipper': ['board', 'history'],
-    'staff_support': ['support', 'history'],
+    'staff_support': ['support', 'customers', 'history'],
     'staff_maintenance': ['board', 'history'],
-    'staff': ['board', 'packing', 'support', 'history'],
+    'staff': ['board', 'packing', 'support', 'customers', 'history'],
   }
 
   const allowedTabs = ROLE_TAB_MAP[userRole] ?? ROLE_TAB_MAP['staff']
@@ -1606,6 +1607,7 @@ export default function StaffPage() {
     { id: 'board', label: 'Bảng Công Việc', icon: Layout, badge: todoCount + inProgressCount },
     { id: 'packing', label: 'Trạm Đóng Gói', icon: Package },
     { id: 'support', label: 'Yêu Cầu Hỗ Trợ', icon: MessageSquare, badge: pendingSupportCount },
+    { id: 'customers', label: 'Người dùng', icon: User },
     { id: 'history', label: 'Lịch Sử Làm Việc', icon: History, badge: doneCount },
   ]
   const visibleTabs = ALL_TABS.filter(t => allowedTabs.includes(t.id))
@@ -1763,6 +1765,8 @@ export default function StaffPage() {
         )}
 
         {activeTab === 'packing' && <PackingStationUI onTaskCompleted={fetchTasks} />}
+
+        {activeTab === 'customers' && <CustomerDirectoryPanel supabase={supabase} />}
 
         {activeTab === 'history' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>

@@ -1,0 +1,2627 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaCare — Bàn vận hành tài khoản thử nghiệm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-porcelain: #F7F9FA;
+      --bg-panel: #FFFFFF;
+      --bg-recess: #EEF3F5;
+      --bg-hover: #E7F0F3;
+      --ink-abyss: #0B2530;
+      --ink-slate: #4E6872;
+      --ink-faint: #78909A;
+      --line-hair: #D6E2E6;
+      --line-strong: #B4C8D0;
+      --accent-cerulean: #006D8F;
+      --accent-cerulean-hover: #005773;
+      --accent-tint: #E4F2F7;
+      --status-kelp: #1B7A56;
+      --status-kelp-tint: #E3F5ED;
+      --status-amber: #B45309;
+      --status-amber-tint: #FEF3C7;
+      --status-coral: #C84B31;
+      --status-coral-tint: #FDECE8;
+      --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-sheet: 12px;
+      --radius-control: 8px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-porcelain);
+      color: var(--ink-abyss);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-cerulean);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Left Navigation Rail */
+    .nav-rail {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--line-hair);
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 8px 20px;
+      border-bottom: 1px solid var(--line-hair);
+      margin-bottom: 16px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink-abyss);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink-abyss);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-slate);
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: auto;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: var(--radius-control);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-slate);
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-recess);
+      color: var(--ink-abyss);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-tint);
+      color: var(--accent-cerulean);
+      font-weight: 600;
+      border-color: #C2E1EC;
+    }
+
+    .nav-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-recess);
+      color: var(--ink-slate);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-btn.active .nav-badge {
+      background: var(--accent-cerulean);
+      color: #FFFFFF;
+    }
+
+    /* Rail Footer: Backend Target + Bridge Status */
+    .rail-footer {
+      border-top: 1px solid var(--line-hair);
+      padding-top: 16px;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-slate);
+      margin-bottom: 6px;
+    }
+
+    .env-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-recess);
+      padding: 3px;
+      border-radius: var(--radius-control);
+      gap: 3px;
+    }
+
+    .env-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-slate);
+      cursor: pointer;
+    }
+
+    .env-btn.active {
+      background: var(--bg-panel);
+      color: var(--ink-abyss);
+      font-weight: 600;
+    }
+
+    .env-url {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-faint);
+      word-break: break-all;
+    }
+
+    .bridge-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-control);
+      background: var(--bg-recess);
+      font-size: 12.5px;
+      color: var(--ink-slate);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--ink-faint);
+    }
+
+    .dot.ok { background: var(--status-kelp); }
+    .dot.err { background: var(--status-coral); }
+    .dot.busy { background: var(--accent-cerulean); }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line-hair);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .telemetry-metrics {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .metric-cell {
+      padding: 2px 22px 2px 0;
+      margin-right: 22px;
+      border-right: 1px solid var(--line-hair);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-cell:last-child {
+      border-right: 0;
+      margin-right: 0;
+      padding-right: 0;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--ink-slate);
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-abyss);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .metric-value.mono {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      padding-top: 3px;
+    }
+
+    .metric-value.warn { color: var(--status-amber); }
+    .metric-value.ok { color: var(--status-kelp); }
+
+    /* Offline / Error Banner */
+    .alert-bar {
+      margin: 20px 28px 0;
+      padding: 14px 18px;
+      border-radius: var(--radius-sheet);
+      border: 1px solid #F1C4BA;
+      background: var(--status-coral-tint);
+      color: #8C2A17;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+
+    .alert-bar.show { display: flex; }
+
+    .alert-bar.warn {
+      border-color: #F3D496;
+      background: var(--status-amber-tint);
+      color: #854008;
+    }
+
+    /* Main Panel Area */
+    .view-container {
+      padding: 26px 28px 48px;
+      max-width: 1320px;
+      width: 100%;
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .view-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .view-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.4vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+      line-height: 1.15;
+      color: var(--ink-abyss);
+    }
+
+    .view-desc {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-slate);
+      max-width: 68ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-control);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-panel);
+      color: var(--ink-abyss);
+      transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-recess);
+      border-color: var(--ink-slate);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-cerulean);
+      border-color: var(--accent-cerulean);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-cerulean-hover);
+      border-color: var(--accent-cerulean-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-danger {
+      background: var(--status-coral);
+      border-color: var(--status-coral);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #A93B24;
+      border-color: #A93B24;
+      color: #FFFFFF;
+    }
+
+    .btn-quiet {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* Two-column Split Sheet */
+    .bench-split {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sheet {
+      background: var(--bg-panel);
+      border: 1px solid var(--line-hair);
+      border-radius: var(--radius-sheet);
+      overflow: hidden;
+    }
+
+    .sheet-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line-hair);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-abyss);
+      margin: 0;
+    }
+
+    .sheet-body {
+      padding: 18px;
+    }
+
+    /* Form Controls */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .input-text, .select-field, .textarea-field {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-control);
+      font-size: 13.5px;
+      background: var(--bg-panel);
+      color: var(--ink-abyss);
+    }
+
+    .input-text:focus, .select-field:focus, .textarea-field:focus {
+      border-color: var(--accent-cerulean);
+      outline: none;
+    }
+
+    .input-row-prefix {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .input-prefix {
+      padding: 9px 11px;
+      background: var(--bg-recess);
+      border: 1px solid var(--line-strong);
+      border-right: 0;
+      border-radius: var(--radius-control) 0 0 var(--radius-control);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-slate);
+    }
+
+    .input-row-prefix .input-text {
+      border-radius: 0 var(--radius-control) var(--radius-control) 0;
+      font-family: var(--font-mono);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--ink-faint);
+      margin-top: 5px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-control);
+      background: var(--bg-porcelain);
+      border: 1px solid var(--line-hair);
+      cursor: pointer;
+    }
+
+    .toggle-row input {
+      margin-top: 3px;
+      accent-color: var(--accent-cerulean);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .toggle-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-abyss);
+    }
+
+    .toggle-desc {
+      font-size: 12.5px;
+      color: var(--ink-slate);
+      margin-top: 2px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      padding: 14px 18px;
+      background: var(--bg-porcelain);
+      border-bottom: 1px solid var(--line-hair);
+      display: none;
+    }
+
+    .progress-wrap.show { display: block; }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: var(--line-hair);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-cerulean);
+      transition: width 180ms ease;
+    }
+
+    .progress-fill.done { background: var(--status-kelp); }
+    .progress-fill.has-err { background: var(--status-amber); }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-slate);
+      background: var(--bg-porcelain);
+      border-bottom: 1px solid var(--line-hair);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #EAF0F2;
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table tr:last-child td { border-bottom: 0; }
+    .data-table tr.row-running { background: #F0F8FB; }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-abyss);
+    }
+
+    .sub-line {
+      font-size: 12px;
+      color: var(--ink-slate);
+      margin-top: 2px;
+    }
+
+    /* Status Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill.idle { background: var(--bg-recess); color: var(--ink-slate); }
+    .pill.running { background: var(--accent-tint); color: var(--accent-cerulean); }
+    .pill.ok { background: var(--status-kelp-tint); color: var(--status-kelp); }
+    .pill.warn { background: var(--status-amber-tint); color: var(--status-amber); }
+    .pill.err { background: var(--status-coral-tint); color: var(--status-coral); }
+
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--ink-slate);
+      font-size: 13.5px;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--ink-abyss);
+      font-size: 14.5px;
+      margin-bottom: 5px;
+    }
+
+    /* Toolbar Row */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line-hair);
+      background: var(--bg-panel);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Survey Editor Cards */
+    .survey-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .survey-entry {
+      background: var(--bg-panel);
+      border: 1px solid var(--line-hair);
+      border-radius: var(--radius-sheet);
+      overflow: hidden;
+    }
+
+    .survey-entry-head {
+      padding: 12px 18px;
+      background: var(--bg-porcelain);
+      border-bottom: 1px solid var(--line-hair);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .survey-entry-grid {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+    }
+
+    .survey-entry-grid .span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .confirm-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      margin-top: 16px;
+      border-radius: var(--radius-sheet);
+      background: #FFF9EB;
+      border: 1px solid #F0C97A;
+      font-size: 13.5px;
+    }
+
+    .confirm-strip.show { display: flex; }
+
+    /* Mode Switcher inside Form View */
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--bg-recess);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line-hair);
+    }
+
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      padding: 8px 15px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-slate);
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .mode-tab:hover { color: var(--ink-abyss); }
+
+    .mode-tab.active {
+      background: var(--bg-panel);
+      color: var(--ink-abyss);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(11, 37, 48, 0.08);
+    }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* Select2-style Searchable Multi-User Picker */
+    .s2-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .s2-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-control);
+      background: var(--bg-panel);
+      cursor: text;
+      transition: border-color 120ms ease;
+    }
+
+    .s2-box:focus-within {
+      border-color: var(--accent-cerulean);
+      box-shadow: 0 0 0 3px rgba(0, 109, 143, 0.12);
+    }
+
+    .s2-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-tint);
+      border: 1px solid #C2E1EC;
+      color: var(--ink-abyss);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .s2-chip-remove {
+      border: 0;
+      background: transparent;
+      color: var(--accent-cerulean);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .s2-chip-remove:hover { color: var(--status-coral); }
+
+    .s2-input {
+      flex: 1;
+      min-width: 220px;
+      border: 0;
+      outline: none;
+      background: transparent;
+      padding: 4px 2px;
+      font-size: 13.5px;
+      color: var(--ink-abyss);
+    }
+
+    .s2-dropdown {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-control);
+      box-shadow: 0 10px 28px rgba(11, 37, 48, 0.12);
+      max-height: 290px;
+      overflow-y: auto;
+      z-index: 60;
+      display: none;
+    }
+
+    .s2-dropdown.open { display: block; }
+
+    .s2-option {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #EDF3F5;
+      background: transparent;
+      padding: 10px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .s2-option:last-child { border-bottom: 0; }
+    .s2-option:hover, .s2-option.highlighted { background: var(--bg-hover); }
+    .s2-option.selected { background: #F1F8FA; }
+
+    .s2-option-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .s2-option-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-abyss);
+    }
+
+    .s2-option-meta {
+      font-size: 12px;
+      color: var(--ink-slate);
+      font-family: var(--font-mono);
+    }
+
+    .s2-empty {
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-slate);
+    }
+
+    /* Manual Form Choice Groups */
+    .choice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-control);
+      background: var(--bg-porcelain);
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 110ms ease, border-color 110ms ease;
+    }
+
+    .choice-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent-cerulean);
+    }
+
+    .choice-item.checked {
+      background: var(--accent-tint);
+      border-color: var(--accent-cerulean);
+      color: var(--ink-abyss);
+      font-weight: 600;
+    }
+
+    .choice-item input {
+      margin: 0;
+      accent-color: var(--accent-cerulean);
+      cursor: pointer;
+    }
+
+    .req-star {
+      color: var(--status-coral);
+      margin-left: 3px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink-abyss);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-control);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1020px) {
+      .bench-split { grid-template-columns: 1fr; }
+      .survey-entry-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .nav-rail {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line-hair);
+        padding: 14px 16px;
+      }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-btn { width: auto; white-space: nowrap; }
+      .rail-footer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+      .telemetry-strip, .view-container { padding-left: 16px; padding-right: 16px; }
+      .alert-bar { margin-left: 16px; margin-right: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="nav-rail" aria-label="Điều hướng chức năng">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5C12 2.5 5.5 10.2 5.5 14.8C5.5 18.5 8.4 21.5 12 21.5C15.6 21.5 18.5 18.5 18.5 14.8C18.5 10.2 12 2.5 12 2.5Z" stroke="#64D2EC" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9.2 15.2C9.2 16.8 10.5 18 12.1 18" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">AquaCare</div>
+          <div class="brand-sub">Bàn thử nghiệm tài khoản</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist">
+        <button type="button" class="nav-btn active" data-view="seed" role="tab" aria-selected="true">
+          <span>Tạo tài khoản mới</span>
+          <span class="nav-badge" id="navStockBadge">—</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="replay" role="tab" aria-selected="false">
+          <span>Bật/tắt thiết bị</span>
+          <span class="nav-badge" id="navSeededBadge">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="form" role="tab" aria-selected="false">
+          <span>Khảo sát Google Form</span>
+          <span class="nav-badge" id="navFormAvailBadge">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="history" role="tab" aria-selected="false">
+          <span>Lịch sử tài khoản</span>
+          <span class="nav-badge" id="navHistoryBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div>
+          <span class="field-label">Máy chủ API mục tiêu</span>
+          <div class="env-switch" role="group" aria-label="Chọn máy chủ API">
+            <button type="button" class="env-btn active" data-env="prod">Render</button>
+            <button type="button" class="env-btn" data-env="local">Local</button>
+          </div>
+          <div class="env-url" id="activeApiUrl">https://aquacare-p78r.onrender.com</div>
+        </div>
+
+        <div class="bridge-pill" id="bridgeStatus">
+          <span class="dot" id="bridgeDot"></span>
+          <span id="bridgeText">Đang kết nối máy chủ...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="telemetry-strip">
+        <div class="telemetry-metrics">
+          <div class="metric-cell">
+            <span class="metric-label">Kho V3 Demo còn trống</span>
+            <span class="metric-value" id="statStock">—</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">Số điện thoại kế tiếp</span>
+            <span class="metric-value mono" id="statNextPhone">—</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">Tài khoản đã tạo</span>
+            <span class="metric-value" id="statSeeded">0</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">Chưa gửi khảo sát</span>
+            <span class="metric-value" id="statFormAvail">0</span>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-quiet" id="btnRefreshState">Làm mới dữ liệu</button>
+          <button type="button" class="btn btn-quiet" id="btnOpenHistoryReport">Mở báo cáo HTML</button>
+        </div>
+      </header>
+
+      <div class="alert-bar" id="offlineBanner" role="alert">
+        <div>
+          <strong>Chưa kết nối được máy chủ cục bộ (cổng 4190).</strong>
+          Chạy file <span class="mono-val">RUN_TEST_USER_SEEDER.cmd</span> để bật cầu nối Supabase và Google Form, sau đó kết nối lại.
+        </div>
+        <button type="button" class="btn btn-quiet" id="btnRetryBridge">Thử kết nối lại</button>
+      </div>
+
+      <div class="alert-bar warn" id="dbErrorBanner" role="alert">
+        <div id="dbErrorText"></div>
+      </div>
+
+      <div class="view-container">
+        <!-- VIEW 1: SEED NEW ACCOUNTS -->
+        <section class="view-panel active" id="view-seed">
+          <div class="view-head">
+            <div>
+              <h1>Tạo tài khoản thử nghiệm</h1>
+              <p class="view-desc">Tạo hàng loạt tài khoản AquaCare, tự động đặt đơn V3 Demo 0đ, tạo bể cá gắn mã MAC và bật/tắt thiết bị mẫu.</p>
+            </div>
+          </div>
+
+          <div class="bench-split">
+            <div class="sheet">
+              <div class="sheet-head">
+                <h2 class="sheet-title">Thông số lô tài khoản</h2>
+              </div>
+              <div class="sheet-body">
+                <form class="form-stack" id="seedForm">
+                  <div>
+                    <label class="field-label" for="seedCount">Số lượng tài khoản</label>
+                    <input class="input-text" id="seedCount" type="number" min="1" max="100" value="5" required>
+                    <div class="field-hint">Tối đa 100 tài khoản mỗi lần chạy.</div>
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="seedStartSeq">Số bắt đầu đuôi điện thoại</label>
+                    <div class="input-row-prefix">
+                      <span class="input-prefix" id="phonePrefixSpan">0902943</span>
+                      <input class="input-text" id="seedStartSeq" type="number" min="0" max="999" placeholder="Tự động">
+                    </div>
+                    <div class="field-hint" id="seedSeqHint">Để trống để lấy số kế tiếp từ cơ sở dữ liệu.</div>
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="seedPassword">Mật khẩu dùng chung</label>
+                    <input class="input-text mono-val" id="seedPassword" type="text" value="Aquacare@123" required>
+                  </div>
+
+                  <label class="toggle-row" for="seedFullFlow">
+                    <input id="seedFullFlow" type="checkbox" checked>
+                    <div>
+                      <div class="toggle-title">Chạy đầy đủ luồng V3 Demo</div>
+                      <div class="toggle-desc">Đặt đơn V3 Demo 0đ, tạo bể cá ngẫu nhiên, gắn MAC và bật/tắt 1 relay.</div>
+                    </div>
+                  </label>
+
+                  <button type="submit" class="btn btn-primary" id="btnPreviewSeed">Tạo danh sách xem trước</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="sheet">
+              <div class="sheet-head">
+                <h2 class="sheet-title" id="seedBenchTitle">Danh sách xem trước và tiến trình</h2>
+                <div class="toolbar-group">
+                  <button type="button" class="btn btn-danger btn-quiet" id="btnStopSeed" style="display:none;">Dừng sau lượt này</button>
+                  <button type="button" class="btn btn-primary btn-quiet" id="btnRunSeed" disabled>Bắt đầu tạo tài khoản</button>
+                </div>
+              </div>
+
+              <div class="progress-wrap" id="seedProgressWrap">
+                <div class="progress-top">
+                  <strong id="seedProgressLabel">Đang chuẩn bị...</strong>
+                  <span id="seedProgressCount">0 / 0</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="seedProgressFill"></div>
+                </div>
+              </div>
+
+              <div class="alert-bar warn" id="seedWarning" style="margin:14px 18px 0;"></div>
+
+              <div class="table-wrap" id="seedTableWrap">
+                <div class="empty-state">
+                  <strong>Chưa có danh sách xem trước</strong>
+                  Điền số lượng ở khung bên trái rồi nhấn "Tạo danh sách xem trước" để kiểm tra họ tên, email và số điện thoại trước khi khởi tạo.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: RELAY REPLAY -->
+        <section class="view-panel" id="view-replay">
+          <div class="view-head">
+            <div>
+              <h1>Bật/tắt thiết bị hàng loạt</h1>
+              <p class="view-desc">Đăng nhập lại các tài khoản đã tạo và thực hiện chu kỳ bật/tắt ngẫu nhiên (Đèn, Sủi khí hoặc Máy bơm) kèm ghi nhật ký thiết bị.</p>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-danger" id="btnStopReplay" style="display:none;">Dừng sau lượt này</button>
+              <button type="button" class="btn btn-primary" id="btnRunReplay" disabled>Chạy bật/tắt thiết bị</button>
+            </div>
+          </div>
+
+          <div class="sheet">
+            <div class="toolbar">
+              <div class="toolbar-group" style="flex:1; min-width:220px;">
+                <input class="input-text" id="replaySearch" type="search" placeholder="Tìm theo họ tên, email hoặc mã bể..." style="max-width:340px;">
+                <span class="sub-line" id="replaySelectedCount">Đã chọn 0 tài khoản</span>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-quiet" id="btnReplaySelect5">Chọn 5 đầu</button>
+                <button type="button" class="btn btn-quiet" id="btnReplaySelect10">Chọn 10 đầu</button>
+                <button type="button" class="btn btn-quiet" id="btnReplaySelectAll">Chọn tất cả</button>
+                <button type="button" class="btn btn-quiet" id="btnReplayClear">Bỏ chọn</button>
+              </div>
+            </div>
+
+            <div class="progress-wrap" id="replayProgressWrap">
+              <div class="progress-top">
+                <strong id="replayProgressLabel">Đang chạy...</strong>
+                <span id="replayProgressCount">0 / 0</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="replayProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="table-wrap" id="replayTableWrap">
+              <div class="empty-state">
+                <strong>Đang tải danh sách tài khoản...</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: GOOGLE FORM TEST RESPONSES -->
+        <section class="view-panel" id="view-form">
+          <div class="view-head">
+            <div>
+              <h1>Khảo sát Google Form thử nghiệm</h1>
+              <p class="view-desc">Chọn sinh tự động theo quy luật hoặc tìm từng user test để tự tay điền form và gửi hàng loạt.</p>
+            </div>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="Chế độ điền khảo sát">
+            <button type="button" class="mode-tab active" data-form-mode="auto" role="tab" aria-selected="true">Sinh tự động theo quy luật</button>
+            <button type="button" class="mode-tab" data-form-mode="manual" role="tab" aria-selected="false">Tự điền thủ công cho user</button>
+          </div>
+
+          <!-- SUB-PANEL A: AUTO GENERATOR -->
+          <div class="sub-panel active" id="form-mode-auto">
+            <div class="sheet">
+              <div class="toolbar">
+                <div class="toolbar-group">
+                  <label class="field-label" for="formBatchCount" style="margin:0;">Số tài khoản</label>
+                  <input class="input-text" id="formBatchCount" type="number" min="1" value="3" style="width:86px;">
+                  <button type="button" class="btn btn-primary" id="btnGenerateForm">Tạo bản nháp mới</button>
+                </div>
+                <div class="toolbar-group">
+                  <select class="select-field" id="formExistingBatch" style="min-width:240px;">
+                    <option value="">Mở bản nháp đã lưu...</option>
+                  </select>
+                  <button type="button" class="btn btn-quiet" id="btnSaveFormDraft" disabled>Lưu chỉnh sửa</button>
+                  <button type="button" class="btn btn-primary btn-quiet" id="btnRequestFormSubmit" disabled>Gửi lô khảo sát</button>
+                </div>
+              </div>
+
+              <div class="progress-wrap" id="formProgressWrap">
+                <div class="progress-top">
+                  <strong id="formProgressLabel">Đang gửi khảo sát...</strong>
+                  <span id="formProgressCount">0 / 0</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="formProgressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="confirm-strip" id="formConfirmStrip">
+              <div>
+                <strong>Xác nhận gửi dữ liệu thử nghiệm lên Google Form</strong>
+                <div class="sub-line">Gõ chính xác <span class="mono-val">GUI TEST</span> để mở khóa nút gửi. Hệ thống sẽ kiểm tra schema trực tiếp từ Google Form rồi gửi từng phản hồi cách nhau 1 giây (gặp lỗi là dừng ngay).</div>
+              </div>
+              <div class="toolbar-group">
+                <input class="input-text mono-val" id="formConfirmInput" type="text" placeholder="Gõ GUI TEST" autocomplete="off" style="width:150px;">
+                <button type="button" class="btn btn-quiet" id="btnCancelFormSubmit">Quay lại chỉnh sửa</button>
+                <button type="button" class="btn btn-danger" id="btnConfirmFormSubmit" disabled>Xác nhận gửi TEST</button>
+              </div>
+            </div>
+
+            <div id="formEditorArea">
+              <div class="sheet" style="margin-top:18px;">
+                <div class="empty-state">
+                  <strong>Chưa mở bản nháp khảo sát nào</strong>
+                  Chọn số tài khoản rồi nhấn "Tạo bản nháp mới", hoặc chọn một bản nháp đã lưu ở thanh công cụ phía trên.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PANEL B: MANUAL FORM FILLING (SELECT2 + MULTI-USER) -->
+          <div class="sub-panel" id="form-mode-manual">
+            <div class="sheet" style="overflow:visible;">
+              <div class="sheet-head">
+                <div>
+                  <h2 class="sheet-title">Tìm và chọn tài khoản để tự điền form</h2>
+                  <div class="sub-line" id="manualAvailHint">Có thể chọn nhiều tài khoản cùng lúc bằng cách tìm theo tên, email hoặc số điện thoại.</div>
+                </div>
+                <div class="toolbar-group">
+                  <button type="button" class="btn btn-quiet" id="btnManualClearAll" disabled>Xóa tất cả</button>
+                  <button type="button" class="btn btn-danger btn-quiet" id="btnManualStop" style="display:none;">Dừng sau lượt này</button>
+                  <button type="button" class="btn btn-primary" id="btnManualSubmit" disabled>Xác nhận gửi (0)</button>
+                </div>
+              </div>
+
+              <div class="sheet-body">
+                <label class="field-label" for="s2SearchInput">Tìm kiếm người dùng test (tên, email hoặc SĐT)</label>
+                <div class="s2-wrap" id="s2UserPicker">
+                  <div class="s2-box" id="s2Box">
+                    <div id="s2Chips" style="display:contents;"></div>
+                    <input class="s2-input" id="s2SearchInput" type="text" placeholder="Gõ họ tên, email hoặc số điện thoại để tìm và chọn..." autocomplete="off">
+                  </div>
+                  <div class="s2-dropdown" id="s2Dropdown" role="listbox" aria-label="Danh sách tài khoản chưa gửi khảo sát"></div>
+                </div>
+              </div>
+
+              <div class="progress-wrap" id="manualProgressWrap">
+                <div class="progress-top">
+                  <strong id="manualProgressLabel">Đang gửi khảo sát...</strong>
+                  <span id="manualProgressCount">0 / 0</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="manualProgressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="manualFormsArea">
+              <div class="sheet" style="margin-top:18px;">
+                <div class="empty-state">
+                  <strong>Chưa chọn tài khoản nào</strong>
+                  Gõ tên, email hoặc số điện thoại vào ô tìm kiếm phía trên để chọn một hoặc nhiều tài khoản, sau đó điền form ngay tại đây và nhấn Xác nhận gửi.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: HISTORY -->
+        <section class="view-panel" id="view-history">
+          <div class="view-head">
+            <div>
+              <h1>Lịch sử tài khoản và khảo sát</h1>
+              <p class="view-desc">Tra cứu nhanh thông tin đăng nhập, mã MAC V3 Demo, bể cá đã tạo và trạng thái gửi khảo sát của toàn bộ tài khoản thử nghiệm.</p>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="btn" id="btnRebuildHistoryHtml">Cập nhật & mở trang báo cáo HTML</button>
+            </div>
+          </div>
+
+          <div class="sheet">
+            <div class="toolbar">
+              <div class="toolbar-group" style="flex:1; min-width:220px;">
+                <input class="input-text" id="historySearch" type="search" placeholder="Tìm họ tên, email, SĐT, mã MAC..." style="max-width:340px;">
+                <select class="select-field" id="historyFilter" style="width:auto;">
+                  <option value="all">Tất cả trạng thái form</option>
+                  <option value="submitted">Đã gửi form</option>
+                  <option value="draft_or_unknown">Bản nháp / chưa rõ</option>
+                  <option value="none">Chưa điền form</option>
+                </select>
+              </div>
+              <span class="sub-line" id="historyCountLabel">0 tài khoản</span>
+            </div>
+
+            <div class="table-wrap" id="historyTableWrap">
+              <div class="empty-state">
+                <strong>Đang tải lịch sử...</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:4190' : '';
+
+    const appState = {
+      connected: false,
+      env: 'prod',
+      defaults: {
+        prodApi: 'https://aquacare-p78r.onrender.com',
+        localApi: 'http://127.0.0.1:5000',
+        phonePrefix: '0902943',
+      },
+      previewAccounts: [],
+      seedRowStates: [],
+      replayAccounts: [],
+      replaySelected: new Set(),
+      replayRowStates: new Map(),
+      formBatchId: null,
+      formRows: [],
+      formDirty: false,
+      formAvailable: [],
+      formAllUsers: [],
+      formSchema: [],
+      manualRows: [],
+      s2Highlight: 0,
+      historyRecords: [],
+      busy: false,
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[ch]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function getActiveApiUrl() {
+      return appState.env === 'local' ? appState.defaults.localApi : appState.defaults.prodApi;
+    }
+
+    async function apiFetch(endpoint, options = {}) {
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options,
+      });
+      const text = await res.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch { data = { error: text }; }
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function streamNdjson(endpoint, body, onEvent) {
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        let msg = text;
+        try { msg = JSON.parse(text).error || text; } catch {}
+        throw new Error(msg || `HTTP ${res.status}`);
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+          try { onEvent(JSON.parse(trimmed)); } catch {}
+        }
+      }
+      if (buffer.trim()) {
+        try { onEvent(JSON.parse(buffer.trim())); } catch {}
+      }
+    }
+
+    function setBridgeUi(connected, text) {
+      appState.connected = connected;
+      $('bridgeDot').className = `dot ${connected ? (appState.busy ? 'busy' : 'ok') : 'err'}`;
+      $('bridgeText').textContent = text;
+      $('offlineBanner').classList.toggle('show', !connected);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString('vi-VN', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit',
+      });
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Đã sao chép ${label}`);
+      } catch {
+        showToast('Không thể sao chép tự động');
+      }
+    }
+
+    /* ---------------- STATE SYNC ---------------- */
+    async function refreshAllState() {
+      try {
+        const data = await apiFetch('/api/state');
+        appState.defaults = {
+          prodApi: data.defaults?.prodApi || appState.defaults.prodApi,
+          localApi: data.defaults?.localApi || appState.defaults.localApi,
+          phonePrefix: data.phonePrefix || appState.defaults.phonePrefix,
+        };
+        $('phonePrefixSpan').textContent = appState.defaults.phonePrefix;
+        $('activeApiUrl').textContent = getActiveApiUrl();
+
+        setBridgeUi(true, 'Đã kết nối máy chủ cục bộ');
+
+        if (data.db) {
+          $('dbErrorBanner').classList.remove('show');
+          $('statStock').textContent = `${data.db.demoStockCount} mã`;
+          $('statStock').className = `metric-value ${data.db.demoStockCount > 0 ? 'ok' : 'warn'}`;
+          $('statNextPhone').textContent = data.db.nextPhoneFormatted;
+          $('navStockBadge').textContent = data.db.demoStockCount;
+          $('seedStartSeq').placeholder = String(data.db.nextPhoneSeq).padStart(3, '0');
+          $('seedSeqHint').textContent = data.db.maxPhoneFormatted
+            ? `SĐT lớn nhất hiện có: ${data.db.maxPhoneFormatted}. Gợi ý tiếp theo: ${data.db.nextPhoneFormatted}.`
+            : `Chưa có SĐT đầu ${appState.defaults.phonePrefix}. Gợi ý: ${data.db.nextPhoneFormatted}.`;
+        } else if (data.dbError) {
+          $('dbErrorText').textContent = `Không kết nối được Supabase: ${data.dbError}`;
+          $('dbErrorBanner').classList.add('show');
+        }
+
+        $('statSeeded').textContent = data.counts.seededAccounts;
+        $('statFormAvail').textContent = data.counts.availableForForm;
+        $('navSeededBadge').textContent = data.counts.seededAccounts;
+        $('navFormAvailBadge').textContent = data.counts.availableForForm;
+        $('navHistoryBadge').textContent = data.counts.totalHistoryRecords;
+
+        await Promise.all([loadReplayAccounts(), loadFormOverview(), loadHistory()]);
+      } catch {
+        setBridgeUi(false, 'Chưa kết nối máy chủ');
+      }
+    }
+
+    /* ---------------- VIEW SWITCHING ---------------- */
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.view;
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.view-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === `view-${view}`);
+        });
+      });
+    });
+
+    document.querySelectorAll('.env-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.env = btn.dataset.env;
+        document.querySelectorAll('.env-btn').forEach(b => b.classList.toggle('active', b === btn));
+        $('activeApiUrl').textContent = getActiveApiUrl();
+        showToast(`Đã chuyển API sang ${appState.env === 'local' ? 'Local (127.0.0.1:5000)' : 'Render'}`);
+      });
+    });
+
+    /* ---------------- VIEW 1: SEEDER ---------------- */
+    function renderSeedTable() {
+      const wrap = $('seedTableWrap');
+      if (!appState.previewAccounts.length) {
+        wrap.innerHTML = `<div class="empty-state"><strong>Chưa có danh sách xem trước</strong>Điền số lượng ở khung bên trái rồi nhấn "Tạo danh sách xem trước" để kiểm tra họ tên, email và số điện thoại trước khi khởi tạo.</div>`;
+        $('btnRunSeed').disabled = true;
+        return;
+      }
+
+      $('btnRunSeed').disabled = appState.busy;
+      const rowsHtml = appState.previewAccounts.map((acc, idx) => {
+        const st = appState.seedRowStates[idx] || { status: 'idle', detail: '' };
+        let pillHtml = '<span class="pill idle">Chờ chạy</span>';
+        if (st.status === 'running') pillHtml = '<span class="pill running">Đang khởi tạo...</span>';
+        else if (st.status === 'ok') pillHtml = '<span class="pill ok">Hoàn tất</span>';
+        else if (st.status === 'err') pillHtml = '<span class="pill err">Lỗi</span>';
+
+        return `<tr class="${st.status === 'running' ? 'row-running' : ''}">
+          <td>${idx + 1}</td>
+          <td>
+            <strong>${esc(acc.fullName)}</strong>
+            <div class="sub-line mono-val">${esc(acc.email)}</div>
+          </td>
+          <td class="mono-val">${esc(acc.phone)}</td>
+          <td>
+            ${pillHtml}
+            ${st.detail ? `<div class="sub-line">${esc(st.detail)}</div>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+
+      wrap.innerHTML = `<table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:44px;">#</th>
+            <th>Tài khoản</th>
+            <th>Điện thoại</th>
+            <th>Trạng thái và thiết bị</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>`;
+    }
+
+    $('seedForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!appState.connected) return showToast('Cần bật RUN_TEST_USER_SEEDER.cmd trước');
+
+      const btn = $('btnPreviewSeed');
+      btn.disabled = true;
+      btn.textContent = 'Đang tạo danh sách...';
+      $('seedWarning').classList.remove('show');
+
+      try {
+        const payload = {
+          count: Number($('seedCount').value),
+          startSeq: $('seedStartSeq').value.trim(),
+          password: $('seedPassword').value.trim(),
+          fullFlow: $('seedFullFlow').checked,
+        };
+        const res = await apiFetch('/api/seed/preview', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        appState.previewAccounts = res.accounts || [];
+        appState.seedRowStates = appState.previewAccounts.map(() => ({ status: 'idle', detail: '' }));
+        $('seedBenchTitle').textContent = `Xem trước ${appState.previewAccounts.length} tài khoản`;
+        $('seedProgressWrap').classList.remove('show');
+
+        if (res.warning) {
+          $('seedWarning').textContent = res.warning;
+          $('seedWarning').classList.add('show');
+        }
+        renderSeedTable();
+        showToast(`Đã tạo danh sách ${appState.previewAccounts.length} tài khoản`);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tạo danh sách xem trước';
+      }
+    });
+
+    $('btnRunSeed').addEventListener('click', async () => {
+      if (!appState.previewAccounts.length || appState.busy) return;
+      appState.busy = true;
+      setBridgeUi(true, 'Đang tạo tài khoản...');
+      $('btnRunSeed').disabled = true;
+      $('btnPreviewSeed').disabled = true;
+      $('btnStopSeed').style.display = 'inline-flex';
+      $('seedProgressWrap').classList.add('show');
+      $('seedProgressFill').style.width = '0%';
+      $('seedProgressFill').className = 'progress-fill';
+
+      const total = appState.previewAccounts.length;
+      let doneCount = 0;
+      let errCount = 0;
+
+      try {
+        await streamNdjson('/api/seed/run', {
+          accounts: appState.previewAccounts,
+          apiUrl: getActiveApiUrl(),
+          fullFlow: $('seedFullFlow').checked,
+        }, evt => {
+          if (evt.type === 'start') {
+            $('seedProgressLabel').textContent = `Đang khởi tạo qua ${evt.apiUrl}`;
+            $('seedProgressCount').textContent = `0 / ${evt.total}`;
+          } else if (evt.type === 'item_start') {
+            appState.seedRowStates[evt.index] = { status: 'running', detail: 'Đăng ký, đặt V3 Demo và cấu hình bể...' };
+            $('seedProgressLabel').textContent = `Đang xử lý: ${evt.account.fullName}`;
+            renderSeedTable();
+          } else if (evt.type === 'item_done') {
+            doneCount += 1;
+            const r = evt.record;
+            const info = r.status === 'registered_only'
+              ? 'Chỉ đăng ký tài khoản'
+              : `Đơn #${r.orderId} | MAC ${r.macAddress} | Bể #${r.tankId} | ${(r.relaysToggled || []).join(', ')}`;
+            appState.seedRowStates[evt.index] = { status: 'ok', detail: info };
+            $('seedProgressCount').textContent = `${doneCount + errCount} / ${total}`;
+            $('seedProgressFill').style.width = `${Math.round(((doneCount + errCount) / total) * 100)}%`;
+            renderSeedTable();
+          } else if (evt.type === 'item_error') {
+            errCount += 1;
+            appState.seedRowStates[evt.index] = { status: 'err', detail: evt.error };
+            $('seedProgressCount').textContent = `${doneCount + errCount} / ${total}`;
+            $('seedProgressFill').style.width = `${Math.round(((doneCount + errCount) / total) * 100)}%`;
+            renderSeedTable();
+          } else if (evt.type === 'complete') {
+            $('seedProgressLabel').textContent = evt.stopped
+              ? `Đã dừng: ${evt.successCount}/${evt.processed} thành công`
+              : `Hoàn tất: ${evt.successCount}/${evt.total} tài khoản thành công`;
+            $('seedProgressFill').classList.add(evt.failedCount > 0 ? 'has-err' : 'done');
+            showToast(`Hoàn tất ${evt.successCount}/${evt.processed} tài khoản`);
+          } else if (evt.type === 'fatal') {
+            showToast(evt.error);
+          }
+        });
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        appState.busy = false;
+        $('btnStopSeed').style.display = 'none';
+        $('btnPreviewSeed').disabled = false;
+        $('btnRunSeed').disabled = false;
+        await refreshAllState();
+      }
+    });
+
+    $('btnStopSeed').addEventListener('click', async () => {
+      await apiFetch('/api/jobs/stop', { method: 'POST' });
+      showToast('Đang dừng sau tài khoản hiện tại...');
+    });
+
+    /* ---------------- VIEW 2: RELAY REPLAY ---------------- */
+    async function loadReplayAccounts() {
+      try {
+        const res = await apiFetch('/api/replay/accounts');
+        appState.replayAccounts = res.accounts || [];
+        renderReplayTable();
+      } catch {}
+    }
+
+    function getFilteredReplayAccounts() {
+      const q = $('replaySearch').value.trim().toLowerCase();
+      if (!q) return appState.replayAccounts;
+      return appState.replayAccounts.filter(a =>
+        `${a.fullName || ''} ${a.email || ''} ${a.tankId || ''} ${a.macAddress || ''}`.toLowerCase().includes(q)
+      );
+    }
+
+    function updateReplaySelectionCount() {
+      const n = appState.replaySelected.size;
+      $('replaySelectedCount').textContent = `Đã chọn ${n} tài khoản`;
+      $('btnRunReplay').disabled = n === 0 || appState.busy;
+    }
+
+    function renderReplayTable() {
+      const list = getFilteredReplayAccounts();
+      const wrap = $('replayTableWrap');
+      updateReplaySelectionCount();
+
+      if (!appState.replayAccounts.length) {
+        wrap.innerHTML = `<div class="empty-state"><strong>Chưa có tài khoản đã tạo</strong>Hãy tạo tài khoản ở mục "Tạo tài khoản mới" trước khi chạy bật/tắt thiết bị.</div>`;
+        return;
+      }
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state"><strong>Không tìm thấy tài khoản phù hợp</strong>Thử tìm bằng từ khóa khác.</div>`;
+        return;
+      }
+
+      const rowsHtml = list.map(acc => {
+        const emailKey = String(acc.email || '').toLowerCase();
+        const checked = appState.replaySelected.has(emailKey);
+        const st = appState.replayRowStates.get(emailKey);
+        let statusHtml = '<span class="pill idle">Sẵn sàng</span>';
+        let detail = '';
+        if (st?.status === 'running') {
+          statusHtml = '<span class="pill running">Đang bật/tắt...</span>';
+        } else if (st?.status === 'ok') {
+          statusHtml = '<span class="pill ok">Thành công</span>';
+          detail = st.detail;
+        } else if (st?.status === 'err') {
+          statusHtml = '<span class="pill err">Lỗi</span>';
+          detail = st.detail;
+        }
+
+        return `<tr class="${st?.status === 'running' ? 'row-running' : ''}">
+          <td style="width:36px;">
+            <input type="checkbox" class="replay-chk" data-email="${esc(emailKey)}" ${checked ? 'checked' : ''} aria-label="Chọn ${esc(acc.fullName || acc.email)}">
+          </td>
+          <td>
+            <strong>${esc(acc.fullName || 'Chưa có tên')}</strong>
+            <div class="sub-line mono-val">${esc(acc.email)}</div>
+          </td>
+          <td>
+            ${acc.tankId ? `Bể #${esc(acc.tankId)}` : 'Chưa gắn bể'}
+            ${acc.macAddress ? `<div class="sub-line mono-val">${esc(acc.macAddress)}</div>` : ''}
+          </td>
+          <td>
+            ${statusHtml}
+            ${detail ? `<div class="sub-line">${esc(detail)}</div>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+
+      wrap.innerHTML = `<table class="data-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Tài khoản</th>
+            <th>Bể và thiết bị</th>
+            <th>Kết quả phiên chạy</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>`;
+
+      wrap.querySelectorAll('.replay-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          if (chk.checked) appState.replaySelected.add(chk.dataset.email);
+          else appState.replaySelected.delete(chk.dataset.email);
+          updateReplaySelectionCount();
+        });
+      });
+    }
+
+    $('replaySearch').addEventListener('input', renderReplayTable);
+    $('btnReplaySelect5').addEventListener('click', () => {
+      appState.replaySelected = new Set(getFilteredReplayAccounts().slice(0, 5).map(a => a.email.toLowerCase()));
+      renderReplayTable();
+    });
+    $('btnReplaySelect10').addEventListener('click', () => {
+      appState.replaySelected = new Set(getFilteredReplayAccounts().slice(0, 10).map(a => a.email.toLowerCase()));
+      renderReplayTable();
+    });
+    $('btnReplaySelectAll').addEventListener('click', () => {
+      appState.replaySelected = new Set(getFilteredReplayAccounts().map(a => a.email.toLowerCase()));
+      renderReplayTable();
+    });
+    $('btnReplayClear').addEventListener('click', () => {
+      appState.replaySelected.clear();
+      renderReplayTable();
+    });
+
+    $('btnRunReplay').addEventListener('click', async () => {
+      const emails = [...appState.replaySelected];
+      if (!emails.length || appState.busy) return;
+
+      appState.busy = true;
+      setBridgeUi(true, 'Đang bật/tắt thiết bị...');
+      $('btnRunReplay').disabled = true;
+      $('btnStopReplay').style.display = 'inline-flex';
+      $('replayProgressWrap').classList.add('show');
+      $('replayProgressFill').style.width = '0%';
+      $('replayProgressFill').className = 'progress-fill';
+
+      let done = 0;
+      let err = 0;
+      const total = emails.length;
+
+      try {
+        await streamNdjson('/api/replay/run', {
+          emails,
+          apiUrl: getActiveApiUrl(),
+        }, evt => {
+          if (evt.type === 'start') {
+            $('replayProgressLabel').textContent = `Đang gửi lệnh qua ${evt.apiUrl}`;
+            $('replayProgressCount').textContent = `0 / ${evt.total}`;
+          } else if (evt.type === 'item_start') {
+            appState.replayRowStates.set(evt.email.toLowerCase(), { status: 'running', detail: '' });
+            $('replayProgressLabel').textContent = `Đang thao tác: ${evt.fullName || evt.email}`;
+            renderReplayTable();
+          } else if (evt.type === 'item_done') {
+            done += 1;
+            const info = `Bể #${evt.result.tankId} | ${evt.result.toggled.join(', ')}`;
+            appState.replayRowStates.set(evt.email.toLowerCase(), { status: 'ok', detail: info });
+            $('replayProgressCount').textContent = `${done + err} / ${total}`;
+            $('replayProgressFill').style.width = `${Math.round(((done + err) / total) * 100)}%`;
+            renderReplayTable();
+          } else if (evt.type === 'item_error') {
+            err += 1;
+            appState.replayRowStates.set(evt.email.toLowerCase(), { status: 'err', detail: evt.error });
+            $('replayProgressCount').textContent = `${done + err} / ${total}`;
+            $('replayProgressFill').style.width = `${Math.round(((done + err) / total) * 100)}%`;
+            renderReplayTable();
+          } else if (evt.type === 'complete') {
+            $('replayProgressLabel').textContent = `Hoàn tất: ${evt.okCount}/${evt.processed} tài khoản thành công`;
+            $('replayProgressFill').classList.add(evt.failedCount > 0 ? 'has-err' : 'done');
+            showToast(`Bật/tắt hoàn tất: ${evt.okCount}/${evt.processed}`);
+          } else if (evt.type === 'fatal') {
+            showToast(evt.error);
+          }
+        });
+      } catch (errObj) {
+        showToast(errObj.message);
+      } finally {
+        appState.busy = false;
+        $('btnStopReplay').style.display = 'none';
+        setBridgeUi(true, 'Đã kết nối máy chủ cục bộ');
+        updateReplaySelectionCount();
+      }
+    });
+
+    $('btnStopReplay').addEventListener('click', async () => {
+      await apiFetch('/api/jobs/stop', { method: 'POST' });
+      showToast('Đang dừng sau tài khoản hiện tại...');
+    });
+
+    /* ---------------- VIEW 3: GOOGLE FORM ---------------- */
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.formMode;
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        $('form-mode-auto').classList.toggle('active', mode === 'auto');
+        $('form-mode-manual').classList.toggle('active', mode === 'manual');
+      });
+    });
+
+    async function loadFormOverview() {
+      try {
+        const [res, schemaRes] = await Promise.all([
+          apiFetch('/api/form/available'),
+          appState.formSchema.length ? Promise.resolve(null) : apiFetch('/api/form/schema'),
+        ]);
+        appState.formAvailable = res.available || [];
+        appState.formAllUsers = res.allUsers || res.available || [];
+        if (schemaRes?.fields?.length) {
+          appState.formSchema = schemaRes.fields;
+        }
+        $('formBatchCount').max = Math.max(1, res.availableCount);
+        $('manualAvailHint').textContent = `Tổng cộng ${appState.formAllUsers.length} tài khoản (từ hệ thống & danh sách test, bao gồm cả user chưa gửi và đã gửi form). Gõ tên, email hoặc SĐT để chọn nhiều user cùng lúc.`;
+
+        const sel = $('formExistingBatch');
+        const current = sel.value;
+        sel.innerHTML = '<option value="">Mở bản nháp đã lưu...</option>' +
+          (res.batches || []).map(b =>
+            `<option value="${esc(b.batch)}">${esc(b.batch)} (${b.count} người · ${b.submitted ? 'Đã gửi' : 'Bản nháp'})</option>`
+          ).join('');
+        if (current) sel.value = current;
+
+        renderS2Chips();
+        renderS2Dropdown();
+        renderManualForms();
+      } catch {}
+    }
+
+    function normalizeSearch(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function createDefaultManualRow(account) {
+      const schemaByKey = new Map(appState.formSchema.map(f => [f.key, f]));
+      const firstOpt = (key, fallback) => schemaByKey.get(key)?.options?.[0] || fallback;
+      const allActions = schemaByKey.get('actions')?.options || [];
+      return {
+        name: account.fullName || '',
+        email: String(account.email || '').toLowerCase(),
+        phone: account.phone || '',
+        fish: firstOpt('fish', 'Có'),
+        platform: firstOpt('platform', 'Web'),
+        actions: [...allActions],
+        difficulty: [firstOpt('difficulty', 'Không gặp khó khăn')],
+        detail: '',
+        like: '',
+        dislike: '',
+        buy: firstOpt('buy', 'Có'),
+        recommend: firstOpt('recommend', 'Có'),
+        _tankId: account.tankId || null,
+        _submitStatus: 'idle',
+        _error: '',
+      };
+    }
+
+    function getFilteredS2Options() {
+      const q = normalizeSearch($('s2SearchInput').value.trim());
+      return appState.formAllUsers.filter(acc => {
+        if (!q) return true;
+        const hay = normalizeSearch(`${acc.fullName || ''} ${acc.email || ''} ${acc.phone || ''} ${acc.tankId || ''}`);
+        return hay.includes(q);
+      });
+    }
+
+    function addManualUser(account) {
+      const emailKey = String(account.email || '').toLowerCase();
+      if (appState.manualRows.some(r => r.email === emailKey)) {
+        showToast(`${account.fullName} đã có trong danh sách`);
+        return;
+      }
+      appState.manualRows.push(createDefaultManualRow(account));
+      $('s2SearchInput').value = '';
+      renderS2Chips();
+      renderS2Dropdown();
+      renderManualForms();
+      showToast(`Đã thêm ${account.fullName}`);
+    }
+
+    function removeManualUser(emailKey) {
+      appState.manualRows = appState.manualRows.filter(r => r.email !== emailKey);
+      renderS2Chips();
+      renderS2Dropdown();
+      renderManualForms();
+    }
+
+    function renderS2Chips() {
+      const container = $('s2Chips');
+      container.innerHTML = appState.manualRows.map(r => `
+        <span class="s2-chip">
+          <span>${esc(r.name)}</span>
+          <button type="button" class="s2-chip-remove" data-remove-email="${esc(r.email)}" aria-label="Bỏ chọn ${esc(r.name)}">&times;</button>
+        </span>
+      `).join('');
+
+      container.querySelectorAll('.s2-chip-remove').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          if (appState.busy) return;
+          removeManualUser(btn.dataset.removeEmail);
+        });
+      });
+
+      const pendingCount = appState.manualRows.filter(r => r._submitStatus !== 'submitted').length;
+      $('btnManualSubmit').textContent = `Xác nhận gửi (${pendingCount})`;
+      $('btnManualSubmit').disabled = pendingCount === 0 || appState.busy;
+      $('btnManualClearAll').disabled = appState.manualRows.length === 0 || appState.busy;
+    }
+
+    function renderS2Dropdown() {
+      const dd = $('s2Dropdown');
+      const matches = getFilteredS2Options();
+      const selectedEmails = new Set(appState.manualRows.map(r => r.email));
+
+      if (!appState.formAllUsers.length) {
+        dd.innerHTML = '<div class="s2-empty">Chưa có tài khoản người dùng nào.</div>';
+        return;
+      }
+
+      if (!matches.length) {
+        dd.innerHTML = '<div class="s2-empty">Không tìm thấy tài khoản khớp với từ khóa.</div>';
+        return;
+      }
+
+      if (appState.s2Highlight >= matches.length) appState.s2Highlight = 0;
+
+      dd.innerHTML = matches.slice(0, 50).map((acc, idx) => {
+        const emailKey = String(acc.email || '').toLowerCase();
+        const isSel = selectedEmails.has(emailKey);
+        const statusBadge = acc.formSubmitted
+          ? '<span class="pill warn">Đã gửi form</span>'
+          : '';
+        return `<button type="button" class="s2-option ${isSel ? 'selected' : ''} ${idx === appState.s2Highlight ? 'highlighted' : ''}" data-email="${esc(emailKey)}" role="option" aria-selected="${isSel}">
+          <div class="s2-option-main">
+            <span class="s2-option-name">${esc(acc.fullName || 'Chưa có tên')}</span>
+            <span class="s2-option-meta">${esc(acc.email)} · ${esc(acc.phone || 'Chưa có SĐT')}${acc.tankId ? ` · Bể #${esc(acc.tankId)}` : ''}</span>
+          </div>
+          <div class="toolbar-group">
+            ${statusBadge}
+            <span class="pill ${isSel ? 'ok' : 'idle'}">${isSel ? 'Đã chọn' : 'Chọn'}</span>
+          </div>
+        </button>`;
+      }).join('');
+
+      dd.querySelectorAll('.s2-option').forEach(optBtn => {
+        optBtn.addEventListener('mousedown', e => {
+          e.preventDefault();
+          const emailKey = optBtn.dataset.email;
+          if (selectedEmails.has(emailKey)) {
+            removeManualUser(emailKey);
+          } else {
+            const acc = appState.formAllUsers.find(a => String(a.email || '').toLowerCase() === emailKey);
+            if (acc) addManualUser(acc);
+          }
+          $('s2SearchInput').focus();
+        });
+      });
+    }
+
+    $('s2Box').addEventListener('click', () => {
+      $('s2SearchInput').focus();
+      $('s2Dropdown').classList.add('open');
+      renderS2Dropdown();
+    });
+
+    $('s2SearchInput').addEventListener('focus', () => {
+      $('s2Dropdown').classList.add('open');
+      renderS2Dropdown();
+    });
+
+    $('s2SearchInput').addEventListener('input', () => {
+      appState.s2Highlight = 0;
+      $('s2Dropdown').classList.add('open');
+      renderS2Dropdown();
+    });
+
+    $('s2SearchInput').addEventListener('keydown', e => {
+      const matches = getFilteredS2Options().slice(0, 40);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        $('s2Dropdown').classList.add('open');
+        if (matches.length) {
+          appState.s2Highlight = (appState.s2Highlight + 1) % matches.length;
+          renderS2Dropdown();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (matches.length) {
+          appState.s2Highlight = (appState.s2Highlight - 1 + matches.length) % matches.length;
+          renderS2Dropdown();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const picked = matches[appState.s2Highlight];
+        if (picked) addManualUser(picked);
+      } else if (e.key === 'Escape') {
+        $('s2Dropdown').classList.remove('open');
+      } else if (e.key === 'Backspace' && !$('s2SearchInput').value && appState.manualRows.length && !appState.busy) {
+        removeManualUser(appState.manualRows[appState.manualRows.length - 1].email);
+      }
+    });
+
+    document.addEventListener('click', e => {
+      if (!$('s2UserPicker').contains(e.target)) {
+        $('s2Dropdown').classList.remove('open');
+      }
+    });
+
+    function renderManualForms() {
+      const area = $('manualFormsArea');
+      renderS2Chips();
+
+      if (!appState.manualRows.length) {
+        area.innerHTML = `<div class="sheet" style="margin-top:18px;"><div class="empty-state"><strong>Chưa chọn tài khoản nào</strong>Gõ tên, email hoặc số điện thoại vào ô tìm kiếm phía trên để chọn một hoặc nhiều tài khoản, sau đó điền form ngay tại đây và nhấn Xác nhận gửi.</div></div>`;
+        return;
+      }
+
+      const fields = appState.formSchema.filter(f => !['name', 'email', 'phone'].includes(f.key));
+
+      const cardsHtml = appState.manualRows.map((row, idx) => {
+        let pill = '<span class="pill idle">Chờ xác nhận</span>';
+        if (row._submitStatus === 'sending') pill = '<span class="pill running">Đang gửi...</span>';
+        else if (row._submitStatus === 'submitted') pill = '<span class="pill ok">Đã gửi thành công</span>';
+        else if (row._submitStatus === 'err') pill = '<span class="pill err">Gửi lỗi</span>';
+
+        const isDone = row._submitStatus === 'submitted';
+
+        const fieldsHtml = fields.map(f => {
+          const reqMark = f.required ? '<span class="req-star" aria-hidden="true">*</span>' : '';
+          if (f.type === 'radio') {
+            return `<div class="${f.options.length > 3 ? 'span-2' : ''}">
+              <label class="field-label">${esc(f.label)}${reqMark}</label>
+              <div class="choice-grid">
+                ${f.options.map(opt => {
+                  const checked = row[f.key] === opt;
+                  return `<label class="choice-item ${checked ? 'checked' : ''}">
+                    <input type="radio" name="manual_${idx}_${esc(f.key)}" class="manual-radio" data-idx="${idx}" data-key="${esc(f.key)}" value="${esc(opt)}" ${checked ? 'checked' : ''} ${isDone ? 'disabled' : ''}>
+                    <span>${esc(opt)}</span>
+                  </label>`;
+                }).join('')}
+              </div>
+            </div>`;
+          }
+
+          if (f.type === 'checkbox') {
+            const currentVals = Array.isArray(row[f.key]) ? row[f.key] : [];
+            return `<div class="span-2">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                <label class="field-label" style="margin:0;">${esc(f.label)}${reqMark}</label>
+                ${f.key === 'actions' && !isDone ? `<button type="button" class="btn btn-quiet manual-toggle-all" data-idx="${idx}" data-key="${esc(f.key)}">${currentVals.length === f.options.length ? 'Bỏ chọn hết' : 'Chọn tất cả'}</button>` : ''}
+              </div>
+              <div class="choice-grid">
+                ${f.options.map(opt => {
+                  const checked = currentVals.includes(opt);
+                  return `<label class="choice-item ${checked ? 'checked' : ''}">
+                    <input type="checkbox" class="manual-chk" data-idx="${idx}" data-key="${esc(f.key)}" value="${esc(opt)}" ${checked ? 'checked' : ''} ${isDone ? 'disabled' : ''}>
+                    <span>${esc(opt)}</span>
+                  </label>`;
+                }).join('')}
+              </div>
+            </div>`;
+          }
+
+          return `<div class="${f.key === 'detail' ? 'span-2' : ''}">
+            <label class="field-label">${esc(f.label)}${reqMark}</label>
+            <input class="input-text manual-text" type="text" data-idx="${idx}" data-key="${esc(f.key)}" value="${esc(row[f.key] || '')}" placeholder="${f.required ? 'Nhập câu trả lời...' : 'Có thể để trống'}" ${isDone ? 'disabled' : ''}>
+          </div>`;
+        }).join('');
+
+        return `<article class="survey-entry" data-manual-idx="${idx}">
+          <div class="survey-entry-head">
+            <div>
+              <strong>${idx + 1}. ${esc(row.name)}</strong>
+              <span class="sub-line mono-val" style="margin-left:10px;">${esc(row.email)} · ${esc(row.phone || 'Chưa có SĐT')}</span>
+            </div>
+            <div class="toolbar-group">
+              ${pill}
+              ${!isDone ? `<button type="button" class="btn btn-quiet manual-remove-btn" data-email="${esc(row.email)}">Bỏ khỏi danh sách</button>` : ''}
+            </div>
+          </div>
+          ${row._error ? `<div class="alert-bar show" style="margin:12px 18px 0;">${esc(row._error)}</div>` : ''}
+          <div class="survey-entry-grid">
+            ${fieldsHtml}
+          </div>
+        </article>`;
+      }).join('');
+
+      area.innerHTML = `<div class="survey-list">${cardsHtml}</div>`;
+
+      area.querySelectorAll('.manual-radio').forEach(el => {
+        el.addEventListener('change', () => {
+          const idx = Number(el.dataset.idx);
+          appState.manualRows[idx][el.dataset.key] = el.value;
+          const group = el.closest('.choice-grid');
+          group.querySelectorAll('.choice-item').forEach(lbl => {
+            lbl.classList.toggle('checked', lbl.querySelector('input').checked);
+          });
+        });
+      });
+
+      area.querySelectorAll('.manual-chk').forEach(el => {
+        el.addEventListener('change', () => {
+          const idx = Number(el.dataset.idx);
+          const key = el.dataset.key;
+          const set = new Set(Array.isArray(appState.manualRows[idx][key]) ? appState.manualRows[idx][key] : []);
+          if (el.checked) set.add(el.value);
+          else set.delete(el.value);
+          appState.manualRows[idx][key] = [...set];
+          el.closest('.choice-item').classList.toggle('checked', el.checked);
+        });
+      });
+
+      area.querySelectorAll('.manual-toggle-all').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const key = btn.dataset.key;
+          const field = appState.formSchema.find(f => f.key === key);
+          if (!field) return;
+          const cur = appState.manualRows[idx][key] || [];
+          appState.manualRows[idx][key] = cur.length === field.options.length ? [] : [...field.options];
+          renderManualForms();
+        });
+      });
+
+      area.querySelectorAll('.manual-text').forEach(el => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          appState.manualRows[idx][el.dataset.key] = el.value;
+        });
+      });
+
+      area.querySelectorAll('.manual-remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (appState.busy) return;
+          removeManualUser(btn.dataset.email);
+        });
+      });
+    }
+
+    $('btnManualClearAll').addEventListener('click', () => {
+      if (appState.busy) return;
+      appState.manualRows = [];
+      renderManualForms();
+    });
+
+    $('btnManualStop').addEventListener('click', async () => {
+      await apiFetch('/api/jobs/stop', { method: 'POST' });
+      showToast('Đang dừng sau tài khoản hiện tại...');
+    });
+
+    $('btnManualSubmit').addEventListener('click', async () => {
+      const pendingRows = appState.manualRows.filter(r => r._submitStatus !== 'submitted');
+      if (!pendingRows.length || appState.busy) return;
+
+      // Client-side required check before sending
+      const requiredFields = appState.formSchema.filter(f => f.required && !['name', 'email', 'phone'].includes(f.key));
+      for (const row of pendingRows) {
+        for (const f of requiredFields) {
+          const val = row[f.key];
+          const empty = Array.isArray(val) ? val.length === 0 : !String(val || '').trim();
+          if (empty) {
+            row._error = `Vui lòng điền mục bắt buộc: "${f.label}"`;
+            renderManualForms();
+            showToast(`Thiếu "${f.label}" ở ${row.name}`);
+            return;
+          }
+        }
+        row._error = '';
+      }
+
+      appState.busy = true;
+      setBridgeUi(true, 'Đang gửi khảo sát thủ công...');
+      $('btnManualSubmit').disabled = true;
+      $('btnManualClearAll').disabled = true;
+      $('btnManualStop').style.display = 'inline-flex';
+      $('manualProgressWrap').classList.add('show');
+      $('manualProgressFill').style.width = '0%';
+      $('manualProgressFill').className = 'progress-fill';
+
+      const total = pendingRows.length;
+      let sent = 0;
+
+      try {
+        await streamNdjson('/api/form/manual-submit', { rows: pendingRows }, evt => {
+          if (evt.type === 'validating') {
+            $('manualProgressLabel').textContent = 'Đang kiểm tra dữ liệu với biểu mẫu Google Form...';
+            $('manualProgressCount').textContent = `0 / ${total}`;
+          } else if (evt.type === 'item_start') {
+            const target = appState.manualRows.find(r => r.email === evt.email);
+            if (target) { target._submitStatus = 'sending'; target._error = ''; }
+            $('manualProgressLabel').textContent = `Đang gửi: ${evt.name} (${evt.email})`;
+            renderManualForms();
+          } else if (evt.type === 'item_done') {
+            sent += 1;
+            const target = appState.manualRows.find(r => r.email === evt.email);
+            if (target) { target._submitStatus = 'submitted'; target._error = ''; }
+            $('manualProgressCount').textContent = `${sent} / ${total}`;
+            $('manualProgressFill').style.width = `${Math.round((sent / total) * 100)}%`;
+            renderManualForms();
+          } else if (evt.type === 'item_error') {
+            const target = appState.manualRows.find(r => r.email === evt.email);
+            if (target) { target._submitStatus = 'err'; target._error = evt.error; }
+            $('manualProgressLabel').textContent = evt.error;
+            $('manualProgressFill').classList.add('has-err');
+            renderManualForms();
+            showToast(evt.error);
+          } else if (evt.type === 'complete') {
+            $('manualProgressLabel').textContent = `Đã gửi thành công ${evt.submittedCount}/${evt.total} khảo sát`;
+            if (evt.submittedCount === evt.total) $('manualProgressFill').classList.add('done');
+            showToast(`Đã gửi thành công ${evt.submittedCount}/${evt.total} khảo sát`);
+          } else if (evt.type === 'fatal') {
+            $('manualProgressLabel').textContent = evt.error;
+            $('manualProgressFill').classList.add('has-err');
+            showToast(evt.error);
+          }
+        });
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        appState.busy = false;
+        $('btnManualStop').style.display = 'none';
+        await refreshAllState();
+      }
+    });
+
+    function renderFormEditor() {
+      const area = $('formEditorArea');
+      if (!appState.formRows.length) {
+        area.innerHTML = `<div class="sheet" style="margin-top:18px;"><div class="empty-state"><strong>Chưa mở bản nháp khảo sát nào</strong>Chọn số tài khoản rồi nhấn "Tạo bản nháp mới", hoặc chọn một bản nháp đã lưu ở thanh công cụ phía trên.</div></div>`;
+        $('btnSaveFormDraft').disabled = true;
+        $('btnRequestFormSubmit').disabled = true;
+        return;
+      }
+
+      $('btnSaveFormDraft').disabled = appState.busy;
+      $('btnRequestFormSubmit').disabled = appState.busy;
+
+      const cardsHtml = appState.formRows.map((row, idx) => {
+        let pill = '<span class="pill warn">Bản nháp</span>';
+        if (row._submitStatus === 'submitted') pill = '<span class="pill ok">Đã gửi</span>';
+        else if (row._submitStatus === 'sending') pill = '<span class="pill running">Đang gửi...</span>';
+        else if (row._submitStatus === 'err' || row._submitStatus === 'unknown') pill = '<span class="pill err">Chưa xác nhận</span>';
+
+        return `<article class="survey-entry" data-idx="${idx}">
+          <div class="survey-entry-head">
+            <div>
+              <strong>${idx + 1}. ${esc(row.name)}</strong>
+              <span class="sub-line mono-val" style="margin-left:10px;">${esc(row.email)}</span>
+            </div>
+            <div class="toolbar-group">
+              ${pill}
+              ${row._prefillUrl ? `<a class="btn btn-quiet" href="${esc(row._prefillUrl)}" target="_blank" rel="noopener">Mở form điền sẵn</a>` : ''}
+            </div>
+          </div>
+          <div class="survey-entry-grid">
+            <div>
+              <label class="field-label">Nền tảng dùng thử</label>
+              <select class="select-field form-edit" data-field="platform">
+                ${['Web', 'Điện thoại', 'Cả hai'].map(opt => `<option value="${opt}" ${row.platform === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Cân nhắc mua thiết bị</label>
+              <select class="select-field form-edit" data-field="buy">
+                ${['Có', 'Cần biết thêm giá và tính năng'].map(opt => `<option value="${opt}" ${row.buy === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Điều thích nhất ở AquaCare</label>
+              <input class="input-text form-edit" data-field="like" type="text" value="${esc(row.like || '')}">
+            </div>
+            <div>
+              <label class="field-label">Điều chưa hài lòng</label>
+              <input class="input-text form-edit" data-field="dislike" type="text" value="${esc(row.dislike || '')}">
+            </div>
+            <div class="span-2">
+              <label class="field-label">Nếu gặp khó, vấn đề cụ thể là gì? (có thể để trống, không dấu chấm cuối câu)</label>
+              <input class="input-text form-edit" data-field="detail" type="text" value="${esc(row.detail || '')}">
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+      area.innerHTML = `<div class="survey-list">${cardsHtml}</div>`;
+
+      area.querySelectorAll('.survey-entry').forEach(card => {
+        const idx = Number(card.dataset.idx);
+        card.querySelectorAll('.form-edit').forEach(input => {
+          input.addEventListener('input', () => {
+            appState.formRows[idx][input.dataset.field] = input.value;
+            appState.formDirty = true;
+          });
+        });
+      });
+    }
+
+    $('btnGenerateForm').addEventListener('click', async () => {
+      if (!appState.connected) return showToast('Cần bật RUN_TEST_USER_SEEDER.cmd trước');
+      const count = Number($('formBatchCount').value);
+      const btn = $('btnGenerateForm');
+      btn.disabled = true;
+      btn.textContent = 'Đang tạo...';
+      $('formConfirmStrip').classList.remove('show');
+
+      try {
+        const res = await apiFetch('/api/form/generate', {
+          method: 'POST',
+          body: JSON.stringify({ count }),
+        });
+        appState.formBatchId = res.batch;
+        appState.formRows = res.rows || [];
+        appState.formDirty = false;
+        await loadFormOverview();
+        $('formExistingBatch').value = res.batch;
+        renderFormEditor();
+        showToast(`Đã tạo bản nháp cho ${appState.formRows.length} tài khoản`);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tạo bản nháp mới';
+      }
+    });
+
+    $('formExistingBatch').addEventListener('change', async () => {
+      const batchId = $('formExistingBatch').value;
+      $('formConfirmStrip').classList.remove('show');
+      if (!batchId) {
+        appState.formBatchId = null;
+        appState.formRows = [];
+        renderFormEditor();
+        return;
+      }
+      try {
+        const res = await apiFetch(`/api/form/batch/${encodeURIComponent(batchId)}`);
+        appState.formBatchId = res.batch;
+        appState.formRows = res.rows || [];
+        appState.formDirty = false;
+        renderFormEditor();
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('btnSaveFormDraft').addEventListener('click', async () => {
+      if (!appState.formBatchId) return;
+      try {
+        const res = await apiFetch('/api/form/save', {
+          method: 'POST',
+          body: JSON.stringify({ batch: appState.formBatchId, rows: appState.formRows }),
+        });
+        appState.formRows = res.rows.map((r, i) => ({
+          ...r,
+          _submitStatus: appState.formRows[i]?._submitStatus || 'draft',
+        }));
+        appState.formDirty = false;
+        renderFormEditor();
+        showToast('Đã lưu chỉnh sửa bản nháp');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('btnRequestFormSubmit').addEventListener('click', () => {
+      if (!appState.formBatchId || !appState.formRows.length) return;
+      $('formConfirmInput').value = '';
+      $('btnConfirmFormSubmit').disabled = true;
+      $('formConfirmStrip').classList.add('show');
+      $('formConfirmStrip').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      $('formConfirmInput').focus();
+    });
+
+    $('formConfirmInput').addEventListener('input', () => {
+      $('btnConfirmFormSubmit').disabled = $('formConfirmInput').value.trim() !== 'GUI TEST';
+    });
+
+    $('btnCancelFormSubmit').addEventListener('click', () => {
+      $('formConfirmInput').value = '';
+      $('btnConfirmFormSubmit').disabled = true;
+      $('formConfirmStrip').classList.remove('show');
+    });
+
+    $('btnConfirmFormSubmit').addEventListener('click', async () => {
+      if (!appState.formBatchId || appState.busy) return;
+      if ($('formConfirmInput').value.trim() !== 'GUI TEST') return;
+      $('formConfirmStrip').classList.remove('show');
+      appState.busy = true;
+      setBridgeUi(true, 'Đang gửi Google Form...');
+      $('btnSaveFormDraft').disabled = true;
+      $('btnRequestFormSubmit').disabled = true;
+      $('formProgressWrap').classList.add('show');
+      $('formProgressFill').style.width = '0%';
+      $('formProgressFill').className = 'progress-fill';
+
+      const total = appState.formRows.length;
+      let sent = 0;
+
+      try {
+        await streamNdjson('/api/form/submit', {
+          batch: appState.formBatchId,
+          rows: appState.formRows,
+          confirmText: $('formConfirmInput').value.trim(),
+        }, evt => {
+          if (evt.type === 'validating') {
+            $('formProgressLabel').textContent = 'Đang kiểm tra biểu mẫu trực tiếp từ Google Form...';
+          } else if (evt.type === 'item_start') {
+            appState.formRows[evt.index]._submitStatus = 'sending';
+            $('formProgressLabel').textContent = `Đang gửi: ${evt.name} (${evt.email})`;
+            renderFormEditor();
+          } else if (evt.type === 'item_done') {
+            sent += 1;
+            appState.formRows[evt.index]._submitStatus = 'submitted';
+            $('formProgressCount').textContent = `${sent} / ${total}`;
+            $('formProgressFill').style.width = `${Math.round((sent / total) * 100)}%`;
+            renderFormEditor();
+          } else if (evt.type === 'item_error') {
+            appState.formRows[evt.index]._submitStatus = 'err';
+            $('formProgressLabel').textContent = evt.error;
+            $('formProgressFill').classList.add('has-err');
+            renderFormEditor();
+            showToast(evt.error);
+          } else if (evt.type === 'complete') {
+            $('formProgressLabel').textContent = `Đã gửi thành công ${evt.submittedCount}/${evt.total} phản hồi`;
+            if (evt.submittedCount === evt.total) $('formProgressFill').classList.add('done');
+            showToast(`Đã gửi ${evt.submittedCount}/${evt.total} khảo sát`);
+          } else if (evt.type === 'fatal') {
+            $('formProgressLabel').textContent = evt.error;
+            $('formProgressFill').classList.add('has-err');
+            showToast(evt.error);
+          }
+        });
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        appState.busy = false;
+        await refreshAllState();
+      }
+    });
+
+    /* ---------------- VIEW 4: HISTORY ---------------- */
+    async function loadHistory() {
+      try {
+        const res = await apiFetch('/api/history');
+        appState.historyRecords = (res.dataset?.records || []).slice().reverse();
+        renderHistoryTable();
+      } catch {}
+    }
+
+    function renderHistoryTable() {
+      const q = $('historySearch').value.trim().toLowerCase();
+      const filter = $('historyFilter').value;
+
+      const list = appState.historyRecords.filter(r => {
+        if (filter === 'submitted' && r.formStatus !== 'submitted') return false;
+        if (filter === 'draft_or_unknown' && !['draft', 'unknown'].includes(r.formStatus)) return false;
+        if (filter === 'none' && r.formStatus !== 'none') return false;
+        if (!q) return true;
+        return `${r.fullName} ${r.email} ${r.phone} ${r.macAddress} ${r.tankName}`.toLowerCase().includes(q);
+      });
+
+      $('historyCountLabel').textContent = `${list.length} / ${appState.historyRecords.length} tài khoản`;
+      const wrap = $('historyTableWrap');
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state"><strong>Không có dữ liệu phù hợp</strong>Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc trạng thái.</div>`;
+        return;
+      }
+
+      const rowsHtml = list.map(r => {
+        let formPill = '<span class="pill idle">Chưa điền</span>';
+        if (r.formStatus === 'submitted') formPill = '<span class="pill ok">Đã gửi form</span>';
+        else if (r.formStatus === 'draft') formPill = '<span class="pill warn">Bản nháp</span>';
+        else if (r.formStatus === 'unknown') formPill = '<span class="pill err">Chưa rõ</span>';
+
+        const accStatus = r.status === 'failed'
+          ? `<span class="pill err">Lỗi</span>`
+          : r.status === 'registered_only'
+            ? `<span class="pill idle">Chỉ đăng ký</span>`
+            : `<span class="pill ok">Đủ luồng</span>`;
+
+        return `<tr>
+          <td>
+            <strong>${esc(r.fullName || 'Chưa có tên')}</strong>
+            <div class="sub-line mono-val">${esc(r.email)}</div>
+            <div class="sub-line mono-val">${esc(r.phone)}</div>
+          </td>
+          <td>
+            ${r.tankId ? `<strong>Bể #${esc(r.tankId)}</strong> ${esc(r.tankName)}` : '<span class="sub-line">Chưa có bể</span>'}
+            ${r.macAddress ? `<div class="sub-line mono-val">MAC: ${esc(r.macAddress)}</div>` : ''}
+            ${r.orderId ? `<div class="sub-line">Đơn #${esc(r.orderId)}</div>` : ''}
+          </td>
+          <td>
+            ${accStatus}
+            <div style="margin-top:6px;">${formPill}</div>
+          </td>
+          <td>
+            <div class="sub-line">${formatDate(r.createdAt)}</div>
+            <div class="toolbar-group" style="margin-top:6px;">
+              <button type="button" class="btn btn-quiet copy-btn" data-val="${esc(r.email)}" data-label="email">Sao chép email</button>
+              ${r.password ? `<button type="button" class="btn btn-quiet copy-btn" data-val="${esc(r.password)}" data-label="mật khẩu">Mật khẩu</button>` : ''}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      wrap.innerHTML = `<table class="data-table">
+        <thead>
+          <tr>
+            <th>Tài khoản</th>
+            <th>Bể cá và V3 Demo</th>
+            <th>Trạng thái</th>
+            <th>Thời gian & thao tác</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>`;
+
+      wrap.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.val, btn.dataset.label));
+      });
+    }
+
+    $('historySearch').addEventListener('input', renderHistoryTable);
+    $('historyFilter').addEventListener('change', renderHistoryTable);
+
+    async function rebuildAndOpenHistory() {
+      try {
+        const res = await apiFetch('/api/history/rebuild', {
+          method: 'POST',
+          body: JSON.stringify({ open: true }),
+        });
+        showToast(`Đã cập nhật báo cáo (${res.info.totalUsers} tài khoản)`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    $('btnRebuildHistoryHtml').addEventListener('click', rebuildAndOpenHistory);
+    $('btnOpenHistoryReport').addEventListener('click', rebuildAndOpenHistory);
+    $('btnRefreshState').addEventListener('click', async () => {
+      await refreshAllState();
+      showToast('Đã làm mới dữ liệu');
+    });
+    $('btnRetryBridge').addEventListener('click', refreshAllState);
+
+    refreshAllState();
+  </script>
+</body>
+</html>

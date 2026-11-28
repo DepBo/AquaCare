@@ -133,7 +133,11 @@ test-results/
 
 # Local test user seeder tool (internal QA only)
 /RUN_TEST_USER_SEEDER.cmd
+/AquaCare-Seeded-Users-History.html
+/AquaCare-Form-Report.html
 /AquaCare_Backend/tools/test-user-seeder.js
+/AquaCare_Backend/tools/build-seeded-users-html.js
+/AquaCare_Backend/tools/build-form-report-html.js
 /AquaCare_Backend/tools/seeded-users-log.json
 
 # Local database migrations, exports and credentials
